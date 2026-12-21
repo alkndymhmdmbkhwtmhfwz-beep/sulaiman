@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أبو أسامة سليمان الكندي</title>
+  <style>
+    :root {
+      --navy-dark: #132033;
+      --navy-mid: #1f3554;
+      --navy-light: #2d4970;
+      --gold: #c9a24d;
+      --cream: #f6f2eb;
+      --card: #ffffff;
+      --text: #152030;
+      --muted: #5c6c82;
+      --border: #e3e7ee;
+      --badge: #15803d;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      padding-bottom: 195px;
+    }
+
+    /* الشريط العلوي */
+    .topbar {
+      position: sticky; top: 0; z-index: 25;
+      background: var(--cream);
+      padding: 10px 12px;
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid rgba(19,32,51,0.06);
+    }
+    .circle-btn {
+      width: 44px; height: 44px; border-radius: 50%; border: none;
+      background: var(--navy-mid); color: #fff; font-size: 1.15rem;
+      cursor: pointer; display: grid; place-items: center; position: relative; flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(19,32,51,0.16);
+    }
+    .notif-dot {
+      position: absolute; top: 5px; right: 5px; min-width: 18px; height: 18px;
+      border-radius: 999px; background: var(--gold); color: var(--navy-dark);
+      font-size: 0.7rem; font-weight: 800; display: none; place-items: center; padding: 0 4px;
+    }
+    .brand-pill {
+      flex: 1; height: 44px; border-radius: 999px;
+      background: var(--navy-mid); color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; gap: 8px; overflow: hidden;
+      box-shadow: 0 3px 10px rgba(19,32,51,0.16);
+    }
+    .brand-name { font-weight: 700; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pill-search-btn { background: transparent; border: none; color: #fff; font-size: 1.05rem; cursor: pointer; padding: 0; }
+
+    .search-bar-wrap {
+      display: none; padding: 0 12px 10px; background: var(--cream); position: sticky; top: 64px; z-index: 24;
+    }
+    .search-bar-wrap.open { display: block; }
+    .search-input {
+      width: 100%; padding: 10px 14px; border-radius: 14px;
+      border: 1px solid var(--border); background: #fff; font-size: 0.92rem;
+    }
+
+    .container { max-width: 820px; margin: 0 auto; padding: 8px 12px 16px; }
+
+    /* سلايدر أحدث المقاطع */
+    .featured-wrap {
+      display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding-bottom: 6px; scrollbar-width: none;
+    }
+    .featured-wrap::-webkit-scrollbar { display: none; }
+    .featured-card {
+      flex: 0 0 92%; scroll-snap-align: center;
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy-mid), var(--navy-light));
+      color: #fff; border-radius: 22px; padding: 16px 18px; min-height: 146px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(19,32,51,0.18);
+    }
+    .featured-tag {
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(201,162,77,0.55);
+      color: #f7e5b4; border-radius: 999px; padding: 3px 10px; font-size: 0.76rem; font-weight: 700;
+    }
+    .featured-title { font-size: 1.15rem; font-weight: 800; margin: 6px 0 4px; }
+    .featured-sub { font-size: 0.84rem; opacity: 0.88; line-height: 1.45; }
+    .dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0 14px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #cbd5e1; }
+    .dot.active { width: 18px; border-radius: 999px; background: var(--gold); }
+
+    /* شبكة البطاقات */
+    .grid-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+    .tile {
+      background: linear-gradient(155deg, var(--navy-light), var(--navy-dark));
+      color: #fff; border-radius: 24px; padding: 16px 14px; min-height: 162px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; position: relative; box-shadow: 0 8px 18px rgba(19,32,51,0.16);
+      border: 2px solid transparent;
+    }
+    .tile-icon-box {
+      width: 68px; height: 68px; margin: 2px auto 8px; border-radius: 20px;
+      background: rgba(255,255,255,0.12); display: grid; place-items: center;
+      font-size: 1.9rem; position: relative;
+    }
+    .tile-badge {
+      position: absolute; bottom: -5px; left: -5px; width: 26px; height: 26px;
+      border-radius: 50%; background: var(--gold); color: var(--navy-dark);
+      border: 3px solid var(--navy-dark); display: grid; place-items: center;
+      font-size: 0.74rem; font-weight: 800;
+    }
+    .tile-title { font-size: 1.02rem; font-weight: 800; line-height: 1.25; }
+    .tile-meta { font-size: 0.78rem; opacity: 0.85; margin-top: 3px; }
+
+    /* إخفاء/إظهار الصفحات */
+    .home-view.hidden, .section-view, .notif-view { display: none; }
+    .section-view.open, .notif-view.open { display: block; }
+
+    /* تبويبات الإشعارات */
+    .notif-tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px;
+      scrollbar-width: none;
+    }
+    .notif-tabs::-webkit-scrollbar { display: none; }
+    .notif-tab {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 9px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
+    }
+    .notif-tab.active {
+      background: var(--gold); color: #fff; border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(201,162,77,0.35);
+    }
+    .notif-toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; font-size: 0.85rem; color: var(--muted);
+    }
+    .mark-all-btn {
+      background: none; border: none; color: var(--navy-mid); font-weight: 800; cursor: pointer;
+    }
+    .notif-list { display: grid; gap: 12px; }
+    .notif-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 20px;
+      padding: 15px 16px; display: flex; align-items: flex-start; gap: 12px;
+      cursor: pointer; box-shadow: 0 3px 10px rgba(19,32,51,0.05);
+    }
+    .notif-card.unread { border-color: rgba(201,162,77,0.65); background: #fffdf8; }
+    .notif-body { flex: 1; min-width: 0; text-align: right; }
+    .notif-title { font-weight: 800; font-size: 1rem; color: var(--text); line-height: 1.45; }
+    .notif-desc { font-size: 0.88rem; color: var(--muted); margin-top: 4px; line-height: 1.55; }
+    .notif-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 10px; gap: 8px; flex-wrap: wrap;
+    }
+    .notif-time { font-size: 0.78rem; color: var(--muted); }
+    .notif-chip {
+      background: #f3efe6; color: var(--gold); font-size: 0.76rem; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .notif-icon {
+      width: 44px; height: 44px; border-radius: 14px; background: #f3f5f8;
+      color: var(--navy-mid); display: grid; place-items: center; font-size: 1.2rem; flex-shrink: 0;
+    }
+
+    /* عرض القسم المرقّم */
+    .list { display: grid; gap: 10px; }
+    .row-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 18px;
+      padding: 13px 14px; display: flex; align-items: center; gap: 12px;
+      cursor: pointer; box-shadow: 0 2px 8px rgba(19,32,51,0.04);
+    }
+    .row-card.playing { border-color: var(--gold); background: #fffdf8; }
+    .more-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: #f1f4f8; color: var(--gold); font-weight: 800; font-size: 1rem;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .row-main { flex: 1; min-width: 0; text-align: right; }
+    .row-title { font-weight: 800; font-size: 0.98rem; color: var(--text); }
+    .row-sub { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+    .row-num { font-size: 1.05rem; font-weight: 700; color: var(--muted); min-width: 30px; text-align: left; }
+    .row-wave { color: var(--gold); font-size: 1.15rem; min-width: 26px; text-align: left; }
+    .badge-new {
+      background: var(--badge); color: #fff; font-size: 0.68rem;
+      padding: 2px 7px; border-radius: 999px; margin-right: 6px; vertical-align: middle;
+    }
+
+    /* قائمة الإجراءات السفلية */
+    .sheet-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.48); z-index: 65; display: none; }
+    .sheet-backdrop.open { display: block; }
+    .action-sheet {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+      background: #fff; border-top-left-radius: 22px; border-top-right-radius: 22px;
+      padding: 16px; box-shadow: 0 -8px 28px rgba(19,32,51,0.22);
+      display: none; max-width: 820px; margin: 0 auto;
+    }
+    .action-sheet.open { display: block; }
+    .sheet-title { font-weight: 800; font-size: 1rem; color: var(--navy-dark); margin-bottom: 12px; text-align: center; }
+    .sheet-btn {
+      width: 100%; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--cream); color: var(--text); font-size: 0.96rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; margin-bottom: 8px;
+    }
+    .sheet-cancel {
+      width: 100%; padding: 12px; border-radius: 14px; border: none;
+      background: var(--navy-mid); color: #fff; font-size: 0.94rem; font-weight: 700; cursor: pointer;
+    }
+
+    /* المشغل السفلي المتكامل */
+    .dock-player {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      background: #f5f2ec; border-top-left-radius: 24px; border-top-right-radius: 24px;
+      padding: 12px 16px 14px; box-shadow: 0 -8px 26px rgba(19,32,51,0.14);
+      display: none;
+    }
+    .dock-player.open { display: block; }
+    .dock-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .bookmark-btn {
+      width: 42px; height: 42px; border-radius: 12px; border: none;
+      background: #e8e4dc; color: var(--navy-mid); font-size: 1.1rem; cursor: pointer;
+    }
+    .dock-num { font-size: 0.85rem; color: var(--gold); font-weight: 700; text-align: left; }
+    .dock-title { font-size: 1.06rem; font-weight: 800; color: var(--text); text-align: left; }
+    .seek-wrap { margin: 10px 0 4px; }
+    input[type="range"].seek { width: 100%; accent-color: var(--gold); cursor: pointer; height: 6px; }
+    .time-row { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--gold); font-weight: 700; }
+    .dock-controls {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 420px; margin: 6px auto 0;
+    }
+    .ctrl-btn { background: none; border: none; color: var(--gold); font-size: 1.35rem; cursor: pointer; padding: 6px; }
+    .ctrl-btn.active { color: var(--navy-mid); }
+    .main-play-btn {
+      width: 62px; height: 62px; border-radius: 50%; border: none;
+      background: var(--navy-mid); color: #fff; font-size: 1.5rem; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(19,32,51,0.22);
+    }
+
+    /* القائمة الجانبية */
+    .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.48); z-index: 40; display: none; }
+    .backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(85vw, 345px);
+      background: var(--cream); z-index: 50; transform: translateX(100%);
+      transition: transform 0.25s ease; display: flex; flex-direction: column; overflow-y: auto;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-header {
+      background: linear-gradient(165deg, var(--navy-dark), var(--navy-mid));
+      color: #fff; padding: 24px 16px 20px; text-align: center;
+    }
+    .logo-ring {
+      width: 110px; height: 110px; margin: 0 auto 12px; border-radius: 50%; padding: 4px;
+      border: 3px solid var(--gold); background: var(--navy-dark); overflow: hidden;
+      display: grid; place-items: center;
+    }
+    .logo-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: none; }
+    .logo-fallback { color: #fff; font-weight: 800; font-size: 0.9rem; line-height: 1.35; }
+    .drawer-list { padding: 12px; display: grid; gap: 8px; }
+    .drawer-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; display: flex; justify-content: space-between; cursor: pointer; font-size: 0.92rem;
+    }
+    .drawer-item.danger { color: var(--danger); }
+    .drawer-version { margin-top: auto; padding: 14px; text-align: center; color: var(--muted); font-size: 0.84rem; }
+
+    /* نافذة منبثقة */
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.52); z-index: 80; display: none; place-items: center; padding: 16px; }
+    .modal.open { display: grid; }
+    .modal-box {
+      width: 100%; max-width: 500px; max-height: 84vh; overflow-y: auto;
+      background: #fff; border-radius: 18px; padding: 18px; line-height: 1.9;
+    }
+    .modal-box h3 { margin: 0 0 10px; color: var(--navy-dark); }
+    .poem-text { white-space: pre-line; font-size: 1rem; color: var(--text); }
+    .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .modal-btn {
+      flex: 1; padding: 10px; border: none; border-radius: 12px;
+      background: var(--navy-mid); color: #fff; font-size: 0.9rem; cursor: pointer;
+    }
+    .modal-btn.secondary { background: #e2e8f0; color: var(--navy-dark); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <!-- الشريط العلوي للرئيسية -->
+  <header class="topbar" id="homeTopbar">
+    <button class="circle-btn" id="notifBtn" type="button" aria-label="التنبيهات">
+      🔔<span class="notif-dot" id="notifDot">0</span>
+    </button>
+    <div class="brand-pill">
+      <button class="pill-search-btn" id="toggleSearchBtn" type="button" aria-label="بحث">🔍</button>
+      <span class="brand-name" id="topTitleText">أبو أسامة سليمان الكندي</span>
+    </div>
+    <button class="circle-btn" id="menuBtn" type="button" aria-label="القائمة">☰</button>
+  </header>
+
+  <!-- الشريط العلوي للأقسام والإشعارات -->
+  <header class="topbar" id="subTopbar" style="display:none;">
+    <div class="circle-btn" id="subIcon" aria-hidden="true">🎙️</div>
+    <div class="brand-pill">
+      <button class="pill-search-btn" id="toggleSearchBtn2" type="button" aria-label="بحث">🔍</button>
+      <span class="brand-name" id="subTitleBar">القسم</span>
+    </div>
+    <button class="circle-btn" id="backBtn" type="button" aria-label="رجوع">›</button>
+  </header>
+
+  <div class="search-bar-wrap" id="searchWrap">
+    <input id="searchInput" class="search-input" type="search" placeholder="ابحث باسم الزامل أو القصيدة أو بيت شعر..." />
+  </div>
+
+  <main class="container">
+    <!-- الصفحة الرئيسية -->
+    <div class="home-view" id="homeView">
+      <div class="featured-wrap" id="featuredWrap"></div>
+      <div class="dots" id="dots"></div>
+
+      <section class="grid-cards">
+        <div class="tile" data-cat="zawamil">
+          <div class="tile-icon-box">🎙️<span class="tile-badge">☁</span></div>
+          <div><div class="tile-title">الزوامل</div><div class="tile-meta" id="countZawamil">جاري الحساب...</div></div>
+        </div>
+        <div class="tile" data-cat="qasaid">
+          <div class="tile-icon-box">📜<span class="tile-badge">✦</span></div>
+          <div><div class="tile-title">القصائد</div><div class="tile-meta" id="countQasaid">جاري الحساب...</div></div>
+        </div>
+        <div class="tile" data-cat="marathi">
+          <div class="tile-icon-box">📖<span class="tile-badge">♪</span></div>
+          <div><div class="tile-title">المراثي</div><div class="tile-meta" id="countMarathi">جاري الحساب...</div></div>
+        </div>
+        <div class="tile" data-cat="excerpts">
+          <div class="tile-icon-box">✂️<span class="tile-badge">★</span></div>
+          <div><div class="tile-title">المقتطفات</div><div class="tile-meta" id="countExcerpts">جاري الحساب...</div></div>
+        </div>
+        <div class="tile" data-cat="poetry">
+          <div class="tile-icon-box">✍️<span class="tile-badge">✎</span></div>
+          <div><div class="tile-title">الشعر المكتوب</div><div class="tile-meta" id="countPoetry">جاري الحساب...</div></div>
+        </div>
+        <div class="tile" data-cat="all">
+          <div class="tile-icon-box">🗂️<span class="tile-badge">↻</span></div>
+          <div><div class="tile-title">كل المواد</div><div class="tile-meta" id="countAll">مزامنة سحابية</div></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- شاشة الإشعارات والتنبيهات المقسّمة -->
+    <section class="notif-view" id="notifView">
+      <div class="notif-tabs" id="notifTabs">
+        <button class="notif-tab active" data-ncat="all" type="button">الكل</button>
+        <button class="notif-tab" data-ncat="zawamil" type="button">الزوامل</button>
+        <button class="notif-tab" data-ncat="qasaid" type="button">القصائد</button>
+        <button class="notif-tab" data-ncat="marathi" type="button">المراثي</button>
+        <button class="notif-tab" data-ncat="excerpts" type="button">المقتطفات</button>
+        <button class="notif-tab" data-ncat="poetry" type="button">الشعر المكتوب</button>
+      </div>
+      <div class="notif-toolbar">
+        <span id="notifSummary">0 إشعار</span>
+        <button class="mark-all-btn" id="markAllReadBtn" type="button">تعليم الكل كمقروء</button>
+      </div>
+      <div class="notif-list" id="notifList"></div>
+    </section>
+
+    <!-- عرض القسم المرقّم -->
+    <section class="section-view" id="sectionView">
+      <div class="list" id="list"></div>
+    </section>
+  </main>
+
+  <!-- قائمة الثلاث النقط (حفظ ومشاركة) -->
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="action-sheet" id="actionSheet">
+    <div class="sheet-title" id="sheetTitle">خيارات المادة</div>
+    <button class="sheet-btn" id="sheetSaveBtn" type="button"><span>حفظ</span><span>⬇</span></button>
+    <button class="sheet-btn" id="sheetShareBtn" type="button"><span>مشاركة</span><span>↗</span></button>
+    <button class="sheet-btn" id="sheetReadBtn" type="button" style="display:none;"><span>قراءة النص</span><span>📖</span></button>
+    <button class="sheet-cancel" id="sheetCancelBtn" type="button">إلغاء</button>
+  </div>
+
+  <!-- المشغل السفلي المتكامل -->
+  <div class="dock-player" id="dockPlayer">
+    <div class="dock-top">
+      <button class="bookmark-btn" id="bookmarkBtn" type="button" title="مزامنة">↻</button>
+      <div>
+        <div class="dock-num" id="dockNum">01</div>
+        <div class="dock-title" id="dockTitle">اختر مقطعاً</div>
+      </div>
+    </div>
+    <div class="seek-wrap">
+      <input class="seek" id="seekBar" type="range" min="0" max="100" value="0" />
+      <div class="time-row">
+        <span id="durTime">00:00</span>
+        <span id="curTime">00:00</span>
+      </div>
+    </div>
+    <div class="dock-controls">
+      <button class="ctrl-btn" id="repeatBtn" type="button" title="تكرار">↻</button>
+      <button class="ctrl-btn" id="prevBtn" type="button" title="السابق">|◄</button>
+      <button class="main-play-btn" id="dockPlayBtn" type="button" aria-label="تشغيل">▶</button>
+      <button class="ctrl-btn" id="nextBtn" type="button" title="التالي">►|</button>
+      <button class="ctrl-btn" id="closeDockBtn" type="button" title="إغلاق">✕</button>
+    </div>
+    <audio id="mainAudio" preload="none"></audio>
+  </div>
+
+  <!-- القائمة الجانبية -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <div class="logo-ring">
+        <img id="logoImg" alt="شعار التطبيق" />
+        <div class="logo-fallback" id="logoFallback">أبو أسامة<br>الكندي</div>
+      </div>
+      <h2 style="margin:0;font-size:1.12rem;" id="drawerTitle">أبو أسامة سليمان الكندي</h2>
+      <div style="font-size:0.84rem;opacity:0.9;margin-top:4px;" id="drawerSub">للزوامل والقصائد والمراثي</div>
+    </div>
+    <div class="drawer-list">
+      <div class="drawer-item" data-action="bio"><span>نبذة تعريفية عن الشاعر</span><span>‹</span></div>
+      <div class="drawer-item" data-action="accounts"><span>الحسابات الرسمية</span><span>‹</span></div>
+      <div class="drawer-item" data-action="activity"><span>سجل الأنشطة والوسوم</span><span>‹</span></div>
+      <div class="drawer-item" data-action="notifications"><span>الإشعارات والتنبيهات</span><span>‹</span></div>
+      <div class="drawer-item" data-action="contact"><span>تواصل معنا</span><span>‹</span></div>
+      <div class="drawer-item" data-action="aboutApp"><span>عن التطبيق</span><span>‹</span></div>
+      <div class="drawer-item" data-action="aboutDev"><span>عن المطور</span><span>‹</span></div>
+      <div class="drawer-item" data-action="share"><span>مشاركة التطبيق</span><span>‹</span></div>
+      <div class="drawer-item" data-action="rate"><span>تقييم التطبيق</span><span>‹</span></div>
+      <div class="drawer-item" data-action="privacy"><span>سياسة الخصوصية</span><span>‹</span></div>
+      <div class="drawer-item" data-action="settings"><span>الإعدادات</span><span>‹</span></div>
+      <div class="drawer-item danger" data-action="exit"><span>خروج من التطبيق</span><span>‹</span></div>
+    </div>
+    <div class="drawer-version" id="versionText">الإصدار 1.0</div>
+  </aside>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="modal-btn secondary" id="modalCopy" type="button" style="display:none;">نسخ النص</button>
+        <button class="modal-btn" id="modalClose" type="button">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      appName: "أبو أسامة سليمان الكندي",
+      appSubtitle: "للزوامل والقصائد والمراثي",
+      versionText: "الإصدار 1.0",
+      logoUrl: "https://raw.githubusercontent.com/alkndymhmdmbkhwtmhfwz-beep/zawamil-media/main/logo.jpg",
+      remoteTracksUrl: "https://raw.githubusercontent.com/alkndymhmdmbkhwtmhfwz-beep/zawamil-media/main/tracks.json",
+      bioHtml: `
+        <p><b>التعريف بالشاعر سليمان عبده أحمد نصار الكندي</b></p>
+        <p>ولد الشاعر: أبو أسامة سليمان عبده أحمد نصار الكندي في عام 1998م أو 1999م، ونشأ وتربى بين أهله في أسرة متواضعة بسيطة، وذلك في بلاد وصاب العالي، محافظة ذمار، مخلاف جعر، بني كندة، قرية بني مسيغ.</p>
+        <p>درس في مدرسة وصاب بن سهل الحميري الأساسيات من الصف الأول إلى الصف السادس، ثم انتقل في المرحلة الإعدادية إلى مدرسة 26 سبتمبر، فدرس فيها ما يسره الله، ثم التحق بدور القرآن فحفظ القرآن الكريم، وحفظ عمدة الأحكام، وحفظ جزءاً من رياض الصالحين، ثم درس في علوم شتى وتخصص في علم الأدب.</p>
+        <p>بدأ الشعر من طفولته، وله العديد من القصائد، منها ما نُشر، ومنها ما لم يُنشر بسبب الأوضاع الراهنة في البلاد.</p>
+      `,
+      accountsHtml: 'القناة الرسمية على يوتيوب:<br><a href="https://youtube.com/@fghk4444?si=GDJdVtpSsPbNjUBf" target="_blank" rel="noopener">youtube.com/@fghk4444</a>',
+      contactHtml: 'لطلب الزوامل والقصائد والتواصل:<br><b>772973701</b><br><a href="tel:772973701">اتصال مباشر</a>',
+      aboutAppHtml: "مكتبة صوتية ونصية تدعم التحديث السحابي",
+      aboutDevHtml: "الكندي للدعاية والإعلان — أبو العمران الكندي",
+      shareUrl: "",
+      rateUrl: "",
+      privacyHtml: "حفظ محلي دون جمع بيانات شخصية"
+    };
+
+    const STORAGE_KEY_TRACKS = "zawamil_remote_tracks_v1";
+    const STORAGE_KEY_SEEN = "zawamil_seen_ids_v1";
+    const CAT_META = {
+      all: { title: "كل المواد", icon: "🗂️", badge: "مكتبة" },
+      zawamil: { title: "الزوامل", icon: "🎙️", badge: "زامل جديد" },
+      qasaid: { title: "القصائد", icon: "📜", badge: "قصيدة جديدة" },
+      marathi: { title: "المراثي", icon: "📖", badge: "مرثية جديدة" },
+      excerpts: { title: "المقتطفات", icon: "✂️", badge: "مقتطف جديد" },
+      poetry: { title: "الشعر المكتوب", icon: "✍️", badge: "نص شعري جديد" }
+    };
+
+    if (CONFIG.logoUrl) {
+      const img = document.getElementById("logoImg");
+      img.src = CONFIG.logoUrl;
+      img.onload = () => { img.style.display = "block"; document.getElementById("logoFallback").style.display = "none"; };
+    }
+
+    let tracks = [], currentView = "home", currentCat = null, notifCat = "all", searchQuery = "", copyPlainText = "", currentIndex = -1, repeatMode = false, sheetTrack = null;
+
+    function getSeenIds() {
+      try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_SEEN) || "[]")); }
+      catch { return new Set(); }
+    }
+    function saveSeenIds(set) { localStorage.setItem(STORAGE_KEY_SEEN, JSON.stringify([...set])); }
+    function loadCachedTracks() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_TRACKS) || "{}");
+        return Array.isArray(parsed.tracks) ? parsed.tracks : [];
+      } catch { return []; }
+    }
+    function matchesCategory(track, cat) {
+      if (cat === "all") return true;
+      if (Array.isArray(track.categories) && track.categories.includes(cat)) return true;
+      return track.category === cat;
+    }
+    function getItemText(t) { return t.text || t.lyrics || t.body || t.excerpt || ""; }
+
+    function renderCounts() {
+      const c = cat => tracks.filter(t => matchesCategory(t, cat)).length;
+      document.getElementById("countZawamil").textContent = `${c("zawamil")} مقطع`;
+      document.getElementById("countQasaid").textContent = `${c("qasaid")} مقطع`;
+      document.getElementById("countMarathi").textContent = `${c("marathi")} مقطع`;
+      document.getElementById("countExcerpts").textContent = `${c("excerpts")} مقتطف`;
+      document.getElementById("countPoetry").textContent = `${c("poetry")} قصيدة`;
+      document.getElementById("countAll").textContent = `${tracks.length} مادة · مزامنة سحابية`;
+
+      const unread = tracks.filter(t => t.id && !getSeenIds().has(t.id)).length;
+      const dot = document.getElementById("notifDot");
+      dot.textContent = unread;
+      dot.style.display = unread ? "grid" : "none";
+    }
+
+    function renderFeatured() {
+      const wrap = document.getElementById("featuredWrap");
+      const dots = document.getElementById("dots");
+      const latest = tracks.slice(0, 5);
+      if (!latest.length) {
+        wrap.innerHTML = `<div class="featured-card"><span class="featured-tag">أحدث المواد</span><div class="featured-title">ديوان الكندي</div><div class="featured-sub">بانتظار المزامنة من tracks.json</div></div>`;
+        dots.innerHTML = "";
+        return;
+      }
+      wrap.innerHTML = latest.map(t => `
+        <div class="featured-card" onclick="openSection('${t.category || "all"}', '${escJs(t.id || "")}')">
+          <div class="featured-top"><span class="featured-tag">أحدث المواد</span><span style="font-size:1.2rem;">‹</span></div>
+          <div>
+            <div class="featured-title">${esc(t.title || "بدون عنوان")}</div>
+            <div class="featured-sub">${esc(t.poet || "أبو أسامة سليمان الكندي")} ${t.vocalist ? "· " + esc(t.vocalist) : ""}</div>
+          </div>
+        </div>
+      `).join("");
+      dots.innerHTML = latest.map((_, i) => `<span class="dot ${i === 0 ? "active" : ""}"></span>`).join("");
+    }
+
+    function renderNotifications() {
+      const seen = getSeenIds();
+      const items = tracks.filter(t => matchesCategory(t, notifCat));
+      const unreadItems = items.filter(t => t.id && !seen.has(t.id));
+      const listEl = document.getElementById("notifList");
+      document.getElementById("notifSummary").textContent = `${unreadItems.length} جديد من أصل ${items.length}`;
+
+      if (!items.length) {
+        listEl.innerHTML = '<div class="notif-card"><div class="notif-body"><div class="notif-title">لا توجد إشعارات في هذا القسم.</div></div></div>';
+        return;
+      }
+
+      listEl.innerHTML = items.map(t => {
+        const cat = t.category || "all";
+        const meta = CAT_META[cat] || CAT_META.all;
+        const isUnread = t.id && !seen.has(t.id);
+        const desc = getItemText(t)
+          ? getItemText(t).slice(0, 95) + "..."
+          : (t.audioUrl ? "تمت إضافة مادة جديدة — اضغط للاستماع إليها الآن" : "مادة مضافة في الديوان");
+        const timeLabel = t.date || t.addedAt || (isUnread ? "جديد" : "مقروء");
+
+        return `
+          <div class="notif-card ${isUnread ? "unread" : ""}" onclick="openFromNotification('${escJs(cat)}', '${escJs(t.id || "")}')">
+            <div class="notif-body">
+              <div class="notif-title">${esc(t.title || "بدون عنوان")}</div>
+              <div class="notif-desc">${esc(desc)}</div>
+              <div class="notif-foot">
+                <span class="notif-time">${esc(timeLabel)}</span>
+                <span class="notif-chip">${meta.badge}</span>
+              </div>
+            </div>
+            <div class="notif-icon">${meta.icon}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openFromNotification(cat, id) {
+      if (id) {
+        const seen = getSeenIds();
+        seen.add(id);
+        saveSeenIds(seen);
+        renderCounts();
+      }
+      openSection(cat || "all", id);
+    }
+
+    function openNotificationsView() {
+      currentView = "notif";
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("sectionView").classList.remove("open");
+      document.getElementById("notifView").classList.add("open");
+      document.getElementById("homeTopbar").style.display = "none";
+      document.getElementById("subTopbar").style.display = "flex";
+      document.getElementById("subIcon").textContent = "🔔";
+      document.getElementById("subTitleBar").textContent = "الإشعارات والتنبيهات";
+      renderNotifications();
+    }
+
+    function getFilteredList() {
+      const q = searchQuery.trim().toLowerCase();
+      return tracks.filter(t => {
+        const catOk = matchesCategory(t, currentCat || "all");
+        const text = `${t.title || ""} ${t.poet || ""} ${t.vocalist || ""} ${getItemText(t)}`.toLowerCase();
+        return catOk && (!q || text.includes(q));
+      });
+    }
+
+    function renderSectionList() {
+      const seen = getSeenIds();
+      const filtered = getFilteredList();
+      const activeId = currentIndex >= 0 && tracks[currentIndex] ? tracks[currentIndex].id : null;
+      const listEl = document.getElementById("list");
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="row-card"><div class="row-main"><div class="row-title">لا توجد مواد في هذا القسم.</div></div></div>';
+        return;
+      }
+      listEl.innerHTML = filtered.map((t, idx) => {
+        const num = String(idx + 1).padStart(2, "0");
+        const isNew = t.id && !seen.has(t.id);
+        const isPlaying = activeId && t.id === activeId;
+        const text = getItemText(t);
+        return `
+          <div class="row-card ${isPlaying ? "playing" : ""}" onclick="selectTrackById('${escJs(t.id || "")}', '${num}')">
+            <button class="more-btn" type="button" aria-label="خيارات" onclick="event.stopPropagation(); openSheet('${escJs(t.id || "")}')">•••</button>
+            <div class="row-main">
+              <div class="row-title">${esc(t.title || "بدون عنوان")}${isNew ? '<span class="badge-new">جديد</span>' : ""}</div>
+              <div class="row-sub">${esc(t.poet || CONFIG.appName)}${t.vocalist ? " · " + esc(t.vocalist) : ""}${text ? " · نص متوفر" : ""}</div>
+            </div>
+            ${isPlaying ? '<div class="row-wave">🔊</div>' : `<div class="row-num">${num}</div>`}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openSection(cat, highlightId = null) {
+      currentView = "section";
+      currentCat = cat;
+      const meta = CAT_META[cat] || CAT_META.all;
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("notifView").classList.remove("open");
+      document.getElementById("sectionView").classList.add("open");
+      document.getElementById("homeTopbar").style.display = "none";
+      document.getElementById("subTopbar").style.display = "flex";
+      document.getElementById("subIcon").textContent = meta.icon;
+      document.getElementById("subTitleBar").textContent = meta.title;
+      renderSectionList();
+      if (highlightId) {
+        const idx = getFilteredList().findIndex(x => x.id === highlightId);
+        if (idx >= 0) selectTrackById(highlightId, String(idx + 1).padStart(2, "0"));
+      }
+    }
+
+    function backToHome() {
+      currentView = "home";
+      currentCat = null;
+      document.getElementById("sectionView").classList.remove("open");
+      document.getElementById("notifView").classList.remove("open");
+      document.getElementById("subTopbar").style.display = "none";
+      document.getElementById("homeView").classList.remove("hidden");
+      document.getElementById("homeTopbar").style.display = "flex";
+      renderCounts();
+      renderFeatured();
+    }
+
+    // قائمة الثلاث النقط (حفظ ومشاركة)
+    const sheet = document.getElementById("actionSheet");
+    const sheetBackdrop = document.getElementById("sheetBackdrop");
+    const sheetReadBtn = document.getElementById("sheetReadBtn");
+
+    function openSheet(id) {
+      const t = tracks.find(x => x.id === id);
+      if (!t) return;
+      sheetTrack = t;
+      document.getElementById("sheetTitle").textContent = t.title || "خيارات المادة";
+      sheetReadBtn.style.display = getItemText(t) ? "flex" : "none";
+      sheet.classList.add("open");
+      sheetBackdrop.classList.add("open");
+    }
+    function closeSheet() {
+      sheet.classList.remove("open");
+      sheetBackdrop.classList.remove("open");
+      sheetTrack = null;
+    }
+    sheetBackdrop.addEventListener("click", closeSheet);
+    document.getElementById("sheetCancelBtn").addEventListener("click", closeSheet);
+
+    document.getElementById("sheetSaveBtn").addEventListener("click", () => {
+      if (!sheetTrack) return;
+      const t = sheetTrack;
+      closeSheet();
+      if (t.audioUrl) {
+        const a = document.createElement("a");
+        a.href = t.audioUrl;
+        a.download = `${(t.title || "track").replace(/[\\/:*?"<>|]/g, "_")}.mp3`;
+        a.target = "_blank";
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        openModal("حفظ المقطع", `تم بدء حفظ <b>${esc(t.title || "المقطع")}</b>. إذا لم يبدأ التنزيل تلقائياً، افتح الرابط:<br><a href="${esc(t.audioUrl)}" target="_blank" rel="noopener">تحميل الملف الصوتي</a>`);
+      } else {
+        const text = getItemText(t);
+        const blob = new Blob([`${t.title || ""}\n\n${text}`], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${(t.title || "poem").replace(/[\\/:*?"<>|]/g, "_")}.txt`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        openModal("حفظ النص", `تم حفظ <b>${esc(t.title || "النص")}</b> كملف نصي.`, text);
+      }
+    });
+
+    document.getElementById("sheetShareBtn").addEventListener("click", () => {
+      if (!sheetTrack) return;
+      const t = sheetTrack;
+      closeSheet();
+      const text = getItemText(t);
+      const shareText = `${t.title || ""} — ${CONFIG.appName}${t.audioUrl ? "\n" + t.audioUrl : ""}${text ? "\n\n" + text : ""}`;
+      if (navigator.share) {
+        navigator.share({ title: t.title || CONFIG.appName, text: shareText, url: t.audioUrl || undefined }).catch(() => {});
+      } else {
+        navigator.clipboard?.writeText(shareText).catch(() => {});
+        openModal("مشاركة", "تم نسخ رابط/نص المادة للمشاركة.", shareText);
+      }
+    });
+
+    sheetReadBtn.addEventListener("click", () => {
+      if (!sheetTrack) return;
+      const t = sheetTrack;
+      closeSheet();
+      const text = getItemText(t);
+      openModal(t.title || "نص شعري", `<div class="poem-text">${esc(text)}</div>`, text);
+    });
+
+    const audio = document.getElementById("mainAudio");
+    const dock = document.getElementById("dockPlayer");
+    const dockPlayBtn = document.getElementById("dockPlayBtn");
+    const seekBar = document.getElementById("seekBar");
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "00:00";
+      const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function markSeen(id) {
+      if (!id) return;
+      const seen = getSeenIds();
+      seen.add(id);
+      saveSeenIds(seen);
+      renderCounts();
+    }
+
+    function selectTrackById(id, numStr = "01") {
+      const idx = tracks.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      currentIndex = idx;
+      const t = tracks[idx];
+      markSeen(id);
+
+      document.getElementById("dockNum").textContent = numStr;
+      document.getElementById("dockTitle").textContent = t.title || "مقطع صوتي";
+      dock.classList.add("open");
+
+      if (t.audioUrl) {
+        audio.src = t.audioUrl;
+        audio.play().catch(() => {});
+      } else if (getItemText(t)) {
+        openModal(t.title || "نص شعري", `<div class="poem-text">${esc(getItemText(t))}</div>`, getItemText(t));
+      }
+      renderSectionList();
+    }
+
+    dockPlayBtn.addEventListener("click", () => {
+      if (!audio.src) return;
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    });
+    audio.addEventListener("play", () => { dockPlayBtn.textContent = "❚❚"; });
+    audio.addEventListener("pause", () => { dockPlayBtn.textContent = "▶"; });
+    audio.addEventListener("timeupdate", () => {
+      document.getElementById("curTime").textContent = fmtTime(audio.currentTime);
+      if (audio.duration) seekBar.value = (audio.currentTime / audio.duration) * 100;
+    });
+    audio.addEventListener("loadedmetadata", () => { document.getElementById("durTime").textContent = fmtTime(audio.duration); });
+    audio.addEventListener("ended", () => {
+      if (repeatMode) { audio.currentTime = 0; audio.play().catch(() => {}); }
+      else nextTrack();
+    });
+    seekBar.addEventListener("input", () => { if (audio.duration) audio.currentTime = (seekBar.value / 100) * audio.duration; });
+
+    function nextTrack() {
+      const list = getFilteredList();
+      if (!list.length || currentIndex < 0) return;
+      const curId = tracks[currentIndex]?.id;
+      const pos = list.findIndex(x => x.id === curId);
+      const next = list[(pos + 1) % list.length];
+      selectTrackById(next.id, String(((pos + 1) % list.length) + 1).padStart(2, "0"));
+    }
+    function prevTrack() {
+      const list = getFilteredList();
+      if (!list.length || currentIndex < 0) return;
+      const curId = tracks[currentIndex]?.id;
+      const pos = list.findIndex(x => x.id === curId);
+      const prevIdx = (pos - 1 + list.length) % list.length;
+      selectTrackById(list[prevIdx].id, String(prevIdx + 1).padStart(2, "0"));
+    }
+    document.getElementById("nextBtn").addEventListener("click", nextTrack);
+    document.getElementById("prevBtn").addEventListener("click", prevTrack);
+    document.getElementById("repeatBtn").addEventListener("click", e => {
+      repeatMode = !repeatMode;
+      e.currentTarget.classList.toggle("active", repeatMode);
+    });
+    document.getElementById("closeDockBtn").addEventListener("click", () => { audio.pause(); dock.classList.remove("open"); });
+    document.getElementById("bookmarkBtn").addEventListener("click", () => syncRemoteTracks(true));
+    document.getElementById("backBtn").addEventListener("click", backToHome);
+
+    async function syncRemoteTracks(showAlert = false) {
+      try {
+        const res = await fetch(`${CONFIG.remoteTracksUrl}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        if (!Array.isArray(data.tracks)) throw new Error();
+        tracks = data.tracks;
+        localStorage.setItem(STORAGE_KEY_TRACKS, JSON.stringify({ version: data.version || 1, tracks }));
+        renderCounts();
+        renderFeatured();
+        if (currentView === "section") renderSectionList();
+        if (currentView === "notif") renderNotifications();
+        if (showAlert) openModal("تمت المزامنة", `تم تحديث ${tracks.length} مادة بنجاح.`);
+      } catch {
+        renderCounts();
+        renderFeatured();
+        if (showAlert) openModal("تنبيه", "تعذر التحديث المباشر، تم عرض النسخة المحفوظة.");
+      }
+    }
+
+    document.querySelectorAll(".tile").forEach(tile => { tile.addEventListener("click", () => openSection(tile.dataset.cat)); });
+    document.querySelectorAll(".notif-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".notif-tab").forEach(b => b.classList.remove("active"));
+        tab.classList.add("active");
+        notifCat = tab.dataset.ncat;
+        renderNotifications();
+      });
+    });
+    document.getElementById("markAllReadBtn").addEventListener("click", () => {
+      saveSeenIds(new Set(tracks.map(t => t.id).filter(Boolean)));
+      renderCounts();
+      renderNotifications();
+    });
+
+    const toggleSearch = () => {
+      const wrap = document.getElementById("searchWrap");
+      wrap.classList.toggle("open");
+      if (wrap.classList.contains("open")) document.getElementById("searchInput").focus();
+    };
+    document.getElementById("toggleSearchBtn").addEventListener("click", toggleSearch);
+    document.getElementById("toggleSearchBtn2").addEventListener("click", toggleSearch);
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      if (currentView === "section") renderSectionList();
+      else openSection("all");
+    });
+
+    const drawer = document.getElementById("drawer");
+    const backdrop = document.getElementById("backdrop");
+    const toggleDrawer = open => { drawer.classList.toggle("open", open); backdrop.classList.toggle("open", open); };
+    document.getElementById("menuBtn").addEventListener("click", () => toggleDrawer(true));
+    backdrop.addEventListener("click", () => toggleDrawer(false));
+
+    const modal = document.getElementById("modal");
+    const copyBtn = document.getElementById("modalCopy");
+    const openModal = (title, html, plainCopy = "") => {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = html;
+      copyPlainText = plainCopy;
+      copyBtn.style.display = plainCopy ? "block" : "none";
+      modal.classList.add("open");
+    };
+    copyBtn.addEventListener("click", () => {
+      if (!copyPlainText) return;
+      navigator.clipboard?.writeText(copyPlainText).catch(() => {});
+      copyBtn.textContent = "تم النسخ ✓";
+      setTimeout(() => { copyBtn.textContent = "نسخ النص"; }, 1400);
+    });
+    document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("open"));
+
+    document.getElementById("notifBtn").addEventListener("click", openNotificationsView);
+
+    document.querySelectorAll(".drawer-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const act = item.dataset.action;
+        toggleDrawer(false);
+        const unread = tracks.filter(t => t.id && !getSeenIds().has(t.id)).length;
+        if (act === "bio") openModal("نبذة تعريفية عن الشاعر", CONFIG.bioHtml);
+        else if (act === "accounts") openModal("الحسابات الرسمية", CONFIG.accountsHtml);
+        else if (act === "activity") openModal("سجل الأنشطة والوسوم", `إجمالي المواد: <b>${tracks.length}</b><br>غير المقروءة: <b>${unread}</b>`);
+        else if (act === "notifications") openNotificationsView();
+        else if (act === "contact") openModal("تواصل معنا", CONFIG.contactHtml);
+        else if (act === "aboutApp") openModal("عن التطبيق", CONFIG.aboutAppHtml);
+        else if (act === "aboutDev") openModal("عن المطور", CONFIG.aboutDevHtml);
+        else if (act === "share") {
+          if (navigator.share) navigator.share({ title: CONFIG.appName, url: CONFIG.shareUrl || location.href }).catch(() => {});
+          else openModal("مشاركة التطبيق", CONFIG.shareUrl || "شارك ملف التطبيق مع من تحب.");
+        }
+        else if (act === "rate") openModal("تقييم التطبيق", CONFIG.rateUrl ? `<a href="${esc(CONFIG.rateUrl)}" target="_blank" rel="noopener">فتح صفحة التقييم</a>` : "سيتم إضافة رابط التحميل أو المتجر لاحقاً.");
+        else if (act === "privacy") openModal("سياسة الخصوصية", CONFIG.privacyHtml);
+        else if (act === "settings") openModal("الإعدادات", '<button onclick="clearSeen()" style="padding:8px 14px;border:none;border-radius:8px;background:#1f3554;color:#fff;cursor:pointer;">تعليم جميع المواد كمقروءة</button>');
+        else if (act === "exit") { try { window.close(); } catch {} openModal("خروج من التطبيق", "يمكنك إغلاق التطبيق من زر الرجوع في هاتفك."); }
+      });
+    });
+
+    function clearSeen() {
+      saveSeenIds(new Set(tracks.map(t => t.id).filter(Boolean)));
+      renderCounts();
+      if (currentView === "section") renderSectionList();
+      if (currentView === "notif") renderNotifications();
+      modal.classList.remove("open");
+    }
+
+    const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    const escJs = s => String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+
+    tracks = loadCachedTracks();
+    renderCounts();
+    renderFeatured();
+    syncRemoteTracks(false);
+  </script>
+</body>
+</html>
+
